@@ -57,6 +57,7 @@
 
 body {
   background-color: var(--neutral-300);
+  font-family: "DM Sans";
 }
 ul {
   list-style: none;
@@ -158,6 +159,7 @@ p {
 
 .grid-2 .item:hover {
   transform: translateY(-1.875rem);
+  cursor: pointer;
 }
 .item.dark-bg::before {
   content: "";
@@ -366,6 +368,7 @@ p span {
   height: 30rem;
   width: 100%;
   gap: 0;
+  background-color: var(--neutral-950);
 }
 .grid-4 .item-img {
   height: 30rem;
@@ -433,6 +436,13 @@ p span {
   text-transform: uppercase;
   letter-spacing: 0.0625rem;
 }
+.nav-list a {
+  transition: color 0.3s ease;
+}
+.nav-list a:hover {
+  color: var(--neutral-400);
+}
+
 .invite-button {
   padding: 0.8rem 1.5rem;
   background-color: black;
@@ -496,9 +506,15 @@ footer {
   align-items: center;
   color: white;
   font: var(--tp7);
+  text-transform: uppercase;
+  letter-spacing: 0.125rem;
 }
 .footer-nav-list a {
   color: white;
+  transition: all 0.3s ease;
+}
+.footer-nav-list a:hover {
+  color: var(--neutral-301);
 }
 .social-links {
   width: 100%;
@@ -528,6 +544,9 @@ footer {
   gap: 0.5rem;
   align-self: start;
 }
+.footer-invite-btn:hover {
+  text-decoration: underline;
+}
 .footer-invite-btn img {
   filter: brightness(0) invert(0.7);
 }
@@ -535,6 +554,246 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.plan-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+.plan-btn span {
+  font: var(--tp4);
+  color: var(--neutral-301);
+}
+.plan-btn span.active {
+  color: var(--neutral-950);
+}
+.checkbox-container {
+  position: relative;
+  width: 4rem;
+  height: 1.8rem;
+  background-color: var(--neutral-300);
+  border-radius: 2rem;
+}
+.checkbox-container.active {
+  background-color: var(--neutral-950);
+}
+.checkbox-container.active .checkmark {
+  background-color: var(--neutral-100);
+}
+.checkbox-container .checkmark {
+  width: 1.5rem;
+  height: 1.5rem;
+  position: absolute;
+  top: 50%;
+  left: 0.3rem;
+  border-radius: 50%;
+
+  transform: translate(0, -50%);
+  background-color: var(--neutral-950);
+  transition: all 0.3s ease;
+}
+.checkbox-container input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 10;
+}
+.checkbox-container input:checked + .checkmark {
+  left: 2.25rem;
+}
+/* Ensure the input is focusable and add a ring to the custom checkmark */
+.checkbox-container input:focus + .checkmark {
+  outline: 1px solid red; /* Or your preferred focus indicator */
+  outline-offset: 1px;
+}
+.subscriptions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.subscriptions .item {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--neutral-100);
+  width: 21rem;
+  padding: 2rem;
+  gap: 1.5rem;
+  transition: transform 0.5s ease;
+}
+.item .left h3 {
+  font: var(--tp3);
+  color: var(--neutral-950);
+  text-align: center;
+}
+.item .right .price {
+  font: var(--tp1);
+  color: var(--neutral-950);
+  text-align: center;
+  letter-spacing: 2px;
+}
+.item .right .per {
+  text-align: center;
+  font: var(--tp5);
+  color: var(--neutral-400);
+}
+.item .right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.item .left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.subscriptions .item p {
+  font: var(--tp5);
+  color: var(--neutral-400);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.subscriptions .item button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  font: var(--tp7);
+  padding: 0.8rem 1.5rem;
+  background-color: var(--neutral-950);
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+.subscriptions .item.active {
+  transform: scale(1.05);
+  background-color: var(--neutral-950);
+}
+.subscriptions .item.active h3 {
+  color: white;
+}
+.subscriptions .item.active .price {
+  color: white;
+}
+.subscriptions .item.active p,
+.subscriptions .item.active .per {
+  color: var(--neutral-300);
+}
+.subscriptions .item.active button {
+  background-color: white;
+  color: var(--neutral-950);
+}
+.plan-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  padding: 4rem;
+}
+.subscriptions .item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 100%;
+  height: 5px;
+  background: var(--gradient-6);
+}
+.table {
+  width: 45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem 0;
+  gap: 2rem;
+}
+.table h3 {
+  font: var(--tp1);
+  color: var(--neutral-950);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table tr {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+tr.head {
+  border-bottom: 2px solid var(--neutral-950);
+  padding: 0.75rem 0;
+}
+tr {
+  border-bottom: 1px solid var(--neutral-400);
+  padding: 0.75rem 0;
+}
+.table th,
+.table td {
+  font: var(--tp7);
+  color: var(--neutral-950);
+  text-transform: uppercase;
+}
+tr th:first-child,
+tr td:first-child {
+  text-align: left;
+  min-width: fit-content;
+}
+tr th,
+tr td {
+  text-align: center;
+  width: 100%;
+}
+.grid-1 .bg-black {
+  position: relative;
+}
+.grid-1 .bg-black::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 33%;
+  width: 5px;
+  height: 33%;
+  background: var(--gradient-6);
+}
+
+.grid-4 {
+  position: relative;
+}
+.grid-4 .item::before {
+  content: "";
+  position: absolute;
+  top: 33%;
+  left: 0;
+  width: 5px;
+  height: 33%;
+  background: var(--gradient-6);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (max-width: 90rem) {
@@ -557,6 +816,9 @@ footer {
 }
 
 @media (max-width: 64rem) {
+  .table {
+    width: 90%;
+  }
   .grid-1 {
     grid-template-columns: 5fr 3fr;
   }
@@ -615,8 +877,136 @@ footer {
   .grid-4 .item-img img {
     content: url("/assets/features/tablet/hero.jpg");
   }
+  .grid-4 .item-img.p img {
+    content: url("/assets/pricing/tablet/hero.jpg");
+  }
+  .subscriptions {
+    flex-direction: column;
+  }
+  .subscriptions .item {
+    width: 100%;
+  }
+  .devision {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .subscriptions {
+    width: 100%;
+  }
+  .devision .left {
+    max-width: 20rem;
+  }
+  .devision .left p {
+    text-align: left;
+  }
+  .devision .left h3 {
+    text-align: left;
+  }
+  .subscriptions .item button {
+    width: 16rem;
+  }
+  .subscriptions .item.active {
+    transform: scale(1);
+  }
+  .subscriptions .item.active::before {
+    top: 0;
+    left: -5px;
+    height: 100%;
+    width: 5px;
+  }
 }
 @media (max-width: 47.9375rem) {
+  .head > *:nth-child(2),
+  .head > *:nth-child(3),
+  .head > *:nth-child(4) {
+    display: none;
+  }
+  .table h3 {
+    display: none;
+  }
+  .table th {
+    padding-left: 10%;
+  }
+  .table tr {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .table td:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    height: 100%;
+    transform: translate(-10%);
+  }
+  .table td img {
+    height: 1rem;
+    width: 1.25rem;
+  }
+  .table td:first-child {
+    width: 100%;
+    flex-basis: 100%;
+    text-align: left;
+    margin-bottom: 1rem;
+    padding-left: 10%;
+  }
+
+  .table td:not(:first-child) {
+    width: 33.333%;
+    flex-basis: 33.333%;
+    text-align: center;
+  }
+  .table td:nth-child(2)::before {
+    content: "Basic";
+    color: var(--neutral-400);
+    letter-spacing: 1.5px;
+  }
+  .table td:nth-child(3)::before {
+    content: "Pro";
+    color: var(--neutral-400);
+    letter-spacing: 1.5px;
+  }
+  th {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .table td:nth-child(4)::before {
+    content: "Buisness";
+    color: var(--neutral-400);
+    letter-spacing: 1.5px;
+  }
+  .plan-container {
+    padding: 2rem 1rem;
+  }
+  .devision {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .devision .left {
+    max-width: auto;
+  }
+  .devision .left p {
+    text-align: center;
+  }
+  .devision .left h3 {
+    text-align: center;
+  }
+  .subscriptions .item button {
+    width: 100%;
+  }
+  .subscriptions .item.active::before {
+    left: 0;
+    width: 100%;
+    height: 5px;
+    top: -5px;
+  }
   .img-container-1 {
     height: 130.5rem;
   }
@@ -672,6 +1062,14 @@ footer {
       "img"
       "text";
   }
+  .grid-1 .bg-black::before {
+    left: 8%;
+    top: 0%;
+    width: 40%;
+
+    height: 5px;
+    background: var(--gradient-6);
+  }
   .text-container-1 {
     grid-area: text;
   }
@@ -697,8 +1095,18 @@ footer {
     background-color: var(--neutral-950);
   }
   .img-item {
+    position: relative;
     height: 19.8125rem;
     justify-self: start;
+  }
+  .img-item::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 10%;
+    width: 30%;
+    height: 5px;
+    background: var(--gradient-6);
   }
   .text-abs2 {
     position: static;
@@ -726,9 +1134,26 @@ footer {
   .grid-4 .item-img img {
     content: url("/assets/features/mobile/hero.jpg");
   }
+  .grid-4 .item-img.p img {
+    content: url("/assets/pricing/mobile/hero.jpg");
+  }
   .grid-4 .item-img {
     height: auto;
     width: 100%;
+    grid-row: 1;
+  }
+  .grid-4 .item {
+    grid-row: 2;
+    position: relative;
+  }
+  .grid-4 .item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 30%;
+    height: 5px;
+    background: var(--gradient-6);
   }
   .header {
     display: flex;
@@ -814,10 +1239,17 @@ footer {
     gap: 0.5rem;
   }
 }
-
+@media (max-width: 37rem) {
+  .table td:not(:first-child) {
+    transform: translateX(-5%);
+  }
+}
 @media (max-width: 31.25rem) {
   .text-abs2 {
     gap: 1rem;
     padding: 1rem;
+  }
+  .table td:not(:first-child) {
+    transform: translateX(0);
   }
 }
