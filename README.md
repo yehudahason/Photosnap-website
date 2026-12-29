@@ -2,7 +2,7 @@
 
 A responsive, multi-page photography and storytelling website built with React, TypeScript, and Vite. This project is a solution to the [Photosnap multi-page website challenge](https://www.frontendmentor.io/challenges/photosnap-multipage-website-nMDSrNmNW) on Frontend Mentor.
 
-![Photosnap website design screenshot](./screenshot.jpg)
+![Photosnap website design screenshot](./screenshot.png)
 
 ## Live Demo
 
