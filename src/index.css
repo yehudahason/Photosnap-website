@@ -76,7 +76,7 @@ p {
   width: 100%;
 }
 .img-container-1 {
-  height: 114rem;
+  height: auto;
 }
 .img-container-2 {
   height: 31rem;
@@ -114,8 +114,8 @@ p {
   background-color: var(--neutral-950);
   color: white;
 }
-.text1 h2,
-.text1 h3 {
+.text1 h1,
+.text1 h2 {
   font: var(--tp2);
   text-transform: uppercase;
   width: min(20.5rem, 80%);
@@ -159,7 +159,7 @@ p {
 
 .grid-2 .item:hover {
   transform: translateY(-1.875rem);
-  cursor: pointer;
+  cursor: default;
 }
 .item.dark-bg::before {
   content: "";
@@ -194,10 +194,10 @@ main {
   grid-template-columns: 1.5fr 2fr;
   gap: 0rem;
   align-items: center;
-  height: 37rem;
+  min-height: 37rem;
 }
 .grid-1.extra-height {
-  height: 40rem;
+  min-height: 40rem;
 }
 .img1 {
   height: 100%;
@@ -221,6 +221,7 @@ main {
 }
 .item .text-abs {
   position: absolute;
+  isolation: isolate;
   bottom: 0;
   left: 0;
   display: flex;
@@ -228,7 +229,15 @@ main {
   flex-direction: column;
   padding: 2rem;
 }
-.item .text-abs h4 {
+/* Darken the photo underneath captions without a hard edge. */
+.item .text-abs::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.5rem 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 75%) 1.5rem, rgb(0 0 0 / 88%));
+}
+.item .text-abs h2 {
   font: var(--tp4);
   color: var(--neutral-100);
   margin-bottom: 0.5rem;
@@ -282,7 +291,7 @@ main {
   height: 4.5rem;
   width: auto;
 }
-.item h5 {
+.text-container-1 .item h2 {
   font: var(--tp4);
   color: var(--neutral-950);
 }
@@ -312,6 +321,7 @@ main {
 }
 .text-abs2 {
   position: absolute;
+  isolation: isolate;
   bottom: 50%;
   transform: translateY(50%);
   left: 7rem;
@@ -335,7 +345,7 @@ main {
 .text-abs2 p {
   font: var(--tp5);
   text-align: left;
-  color: var(--neutral-301);
+  color: var(--neutral-300);
   width: 100%;
   padding-right: 1rem;
 }
@@ -412,7 +422,7 @@ p span {
   max-width: 90rem;
   margin: 0 auto;
 }
-.header h1 {
+.header .logo {
   font: var(--tp2);
 }
 .menu-button {
@@ -528,7 +538,7 @@ footer {
 .copyright {
   grid-area: h;
   font: var(--tp5);
-  color: var(--neutral-400);
+  color: var(--neutral-301);
   align-self: end;
 }
 .footer-invite-btn {
@@ -563,7 +573,7 @@ footer {
 }
 .plan-btn span {
   font: var(--tp4);
-  color: var(--neutral-301);
+  color: var(--neutral-400);
 }
 .plan-btn span.active {
   color: var(--neutral-950);
@@ -605,10 +615,11 @@ footer {
 .checkbox-container input:checked + .checkmark {
   left: 2.25rem;
 }
-/* Ensure the input is focusable and add a ring to the custom checkmark */
-.checkbox-container input:focus + .checkmark {
-  outline: 1px solid red; /* Or your preferred focus indicator */
-  outline-offset: 1px;
+/* The transparent switch input needs a visible ring on the track. */
+.checkbox-container:has(input:focus-visible) {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 .subscriptions {
   display: flex;
@@ -625,7 +636,7 @@ footer {
   gap: 1.5rem;
   transition: transform 0.5s ease;
 }
-.item .left h3 {
+.item .left h2 {
   font: var(--tp3);
   color: var(--neutral-950);
   text-align: center;
@@ -675,7 +686,7 @@ footer {
   transform: scale(1.05);
   background-color: var(--neutral-950);
 }
-.subscriptions .item.active h3 {
+.subscriptions .item.active h2 {
   color: white;
 }
 .subscriptions .item.active .price {
@@ -716,7 +727,7 @@ footer {
   padding: 5rem 0;
   gap: 2rem;
 }
-.table h3 {
+.table h2 {
   font: var(--tp1);
   color: var(--neutral-950);
   text-align: center;
@@ -729,34 +740,29 @@ footer {
   border-collapse: collapse;
 }
 .table tr {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-tr.head {
-  border-bottom: 2px solid var(--neutral-950);
-  padding: 0.75rem 0;
-}
-tr {
   border-bottom: 1px solid var(--neutral-400);
-  padding: 0.75rem 0;
+}
+.table tr.head {
+  border-bottom: 2px solid var(--neutral-950);
 }
 .table th,
 .table td {
   font: var(--tp7);
   color: var(--neutral-950);
   text-transform: uppercase;
-}
-tr th:first-child,
-tr td:first-child {
-  text-align: left;
-  min-width: fit-content;
-}
-tr th,
-tr td {
+  padding: 0.75rem 0;
   text-align: center;
-  width: 100%;
+}
+.table th:first-child {
+  text-align: left;
+  width: 40%;
+}
+.table td,
+.table thead th:not(:first-child) {
+  width: 20%;
+}
+.mobile-plan-label {
+  display: none;
 }
 .grid-1 .bg-black {
   position: relative;
@@ -874,12 +880,6 @@ tr td {
   .grid-4 {
     grid-template-columns: 2fr 1fr;
   }
-  .grid-4 .item-img img {
-    content: url("/assets/features/tablet/hero.jpg");
-  }
-  .grid-4 .item-img.p img {
-    content: url("/assets/pricing/tablet/hero.jpg");
-  }
   .subscriptions {
     flex-direction: column;
   }
@@ -901,7 +901,7 @@ tr td {
   .devision .left p {
     text-align: left;
   }
-  .devision .left h3 {
+  .devision .left h2 {
     text-align: left;
   }
   .subscriptions .item button {
@@ -918,63 +918,41 @@ tr td {
   }
 }
 @media (max-width: 47.9375rem) {
-  .head > *:nth-child(2),
-  .head > *:nth-child(3),
-  .head > *:nth-child(4) {
-    display: none;
-  }
-  .table h3 {
-    display: none;
-  }
-  .table th {
-    padding-left: 10%;
+  /* Keep the actual column headers in the accessibility tree on mobile. */
+  .table .head th:not(:first-child),
+  .table h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
   .table tr {
     display: flex;
     flex-wrap: wrap;
+    padding: 0.5rem 0;
   }
-  .table td:not(:first-child) {
+  .table tr th:first-child {
+    width: 100%;
+    padding: 0.5rem 0 0.75rem 10%;
+  }
+  .table td {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
     gap: 1rem;
-    height: 100%;
-    transform: translate(-10%);
+    width: 33.333%;
+    padding: 0.25rem;
   }
   .table td img {
     height: 1rem;
     width: 1.25rem;
   }
-  .table td:first-child {
-    width: 100%;
-    flex-basis: 100%;
-    text-align: left;
-    margin-bottom: 1rem;
-    padding-left: 10%;
-  }
-
-  .table td:not(:first-child) {
-    width: 33.333%;
-    flex-basis: 33.333%;
-    text-align: center;
-  }
-  .table td:nth-child(2)::before {
-    content: "Basic";
-    color: var(--neutral-400);
-    letter-spacing: 1.5px;
-  }
-  .table td:nth-child(3)::before {
-    content: "Pro";
-    color: var(--neutral-400);
-    letter-spacing: 1.5px;
-  }
-  th {
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-  }
-  .table td:nth-child(4)::before {
-    content: "Buisness";
+  .mobile-plan-label {
+    display: block;
     color: var(--neutral-400);
     letter-spacing: 1.5px;
   }
@@ -990,12 +968,12 @@ tr td {
   }
 
   .devision .left {
-    max-width: auto;
+    max-width: 100%;
   }
   .devision .left p {
     text-align: center;
   }
-  .devision .left h3 {
+  .devision .left h2 {
     text-align: center;
   }
   .subscriptions .item button {
@@ -1007,16 +985,13 @@ tr td {
     height: 5px;
     top: -5px;
   }
-  .img-container-1 {
-    height: 130.5rem;
-  }
   .grid-1 .text1 {
     padding: 1.5rem;
   }
   .grid-1 {
     grid-template-columns: 1fr;
-    height: 43rem;
-    grid-template-rows: 2fr 3fr;
+    min-height: 43rem;
+    grid-template-rows: auto 1fr;
     grid-template-areas:
       "img"
       "text";
@@ -1029,8 +1004,8 @@ tr td {
   }
   .grid-1.reverse {
     grid-template-columns: 1fr;
-    grid-template-rows: 2fr 3fr;
-    height: 43rem;
+    grid-template-rows: auto 1fr;
+    min-height: 43rem;
   }
   .grid-1 .img2,
   .grid-1.reverse .img2 {
@@ -1056,8 +1031,8 @@ tr td {
 
   .grid-1.extra-height {
     display: grid;
-    height: 44.5rem;
-    grid-template-rows: 3fr 4.7fr;
+    min-height: 44.5rem;
+    grid-template-rows: auto 1fr;
     grid-template-areas:
       "img"
       "text";
@@ -1085,7 +1060,7 @@ tr td {
   .grid-3 {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: 2fr 3fr;
+    grid-template-rows: auto 1fr;
     height: auto;
     gap: 0;
     justify-items: center;
@@ -1131,12 +1106,6 @@ tr td {
     height: auto;
     width: 100%;
   }
-  .grid-4 .item-img img {
-    content: url("/assets/features/mobile/hero.jpg");
-  }
-  .grid-4 .item-img.p img {
-    content: url("/assets/pricing/mobile/hero.jpg");
-  }
   .grid-4 .item-img {
     height: auto;
     width: 100%;
@@ -1160,7 +1129,7 @@ tr td {
     flex-direction: column;
     position: relative;
   }
-  .header h1 {
+  .header .logo {
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -1239,17 +1208,95 @@ tr td {
     gap: 0.5rem;
   }
 }
-@media (max-width: 37rem) {
-  .table td:not(:first-child) {
-    transform: translateX(-5%);
-  }
-}
 @media (max-width: 31.25rem) {
   .text-abs2 {
     gap: 1rem;
     padding: 1rem;
   }
-  .table td:not(:first-child) {
-    transform: translateX(0);
+}
+
+/* Accessibility: visible keyboard focus, skip navigation, and motion preferences. */
+[hidden] {
+  display: none !important;
+}
+:where(a[href], button, input, [tabindex]):focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.skip-link {
+  position: absolute;
+  z-index: 1000;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: #000;
+  background-color: #fff;
+  transform: translateY(calc(-100% - 1rem));
+}
+.skip-link:focus {
+  transform: none;
+}
+.menu-button {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.menu-button img {
+  vertical-align: middle;
+}
+a[aria-disabled="true"] {
+  cursor: default;
+}
+.contrast-label {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .grid-2 .item:hover {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  :where(a[href], button, input, [tabindex]):focus-visible,
+  .checkbox-container:has(input:focus-visible) {
+    outline: 3px solid Highlight;
+    box-shadow: none;
+  }
+  .checkbox-container {
+    border: 1px solid CanvasText;
+  }
+  .checkbox-container .checkmark {
+    border: 2px solid CanvasText;
+    background: CanvasText;
+  }
+  .checkbox-container.active .checkmark {
+    background: Highlight;
+  }
+  .menu-button img,
+  .logo img,
+  .footer-logo img,
+  .social-links img,
+  .table td img {
+    display: none;
+  }
+  .contrast-label {
+    display: inline;
+    color: CanvasText;
+  }
+  .logo a,
+  .menu-button,
+  .subscriptions .item button {
+    border: 1px solid ButtonText;
+  }
+  .subscriptions .item.active {
+    outline: 2px solid Highlight;
+  }
+  .social-links {
+    flex-wrap: wrap;
   }
 }

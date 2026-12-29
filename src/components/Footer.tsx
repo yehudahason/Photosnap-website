@@ -1,5 +1,13 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import Footer2 from "./Footer2";
+
+const socialLinks = [
+  ["Facebook", "facebook"],
+  ["Twitter", "twitter"],
+  ["Pinterest", "pinterest"],
+  ["Instagram", "instagram"],
+  ["YouTube", "youtube"],
+];
 
 export default function Footer() {
   const baseUrl = import.meta.env.BASE_URL;
@@ -7,80 +15,42 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-con">
-        <img
-          className="footer-logo"
-          src={baseUrl + "/assets/shared/desktop/logo_white.svg"}
-          alt="logo"
-        />
+        <div className="footer-logo">
+          <img
+            src={baseUrl + "assets/shared/desktop/logo_white.svg"}
+            alt="Photosnap"
+          />
+          <span className="contrast-label" aria-hidden="true">Photosnap</span>
+        </div>
 
-        <ul className="social-links" aria-label="social links">
-          <li>
-            <Link to="#" aria-label="facebook">
-              <img
-                src={baseUrl + "/assets/shared/desktop/facebook.svg"}
-                alt="facebook"
-              />
-            </Link>
-          </li>
-          <li>
-            <Link to="#" aria-label="twitter">
-              <img
-                src={baseUrl + "/assets/shared/desktop/twitter.svg"}
-                alt="twitter"
-              />
-            </Link>
-          </li>
-          <li>
-            <Link to="#" aria-label="pinterest">
-              <img
-                src={baseUrl + "/assets/shared/desktop/pinterest.svg"}
-                alt="pinterest"
-              />
-            </Link>
-          </li>
-          <li>
-            <Link to="#" aria-label="instagram">
-              <img
-                src={baseUrl + "/assets/shared/desktop/instagram.svg"}
-                alt="instagram"
-              />
-            </Link>
-          </li>
-          <li>
-            <Link to="#" aria-label="youtube">
-              <img
-                src={baseUrl + "/assets/shared/desktop/youtube.svg"}
-                alt="youtube"
-              />
-            </Link>
-          </li>
+        <ul className="social-links" aria-label="Social links">
+          {socialLinks.map(([name, file]) => (
+            <li key={file}>
+              <a role="link" aria-disabled="true" aria-label={name}>
+                <img src={baseUrl + `assets/shared/desktop/${file}.svg`} alt="" />
+                <span className="contrast-label" aria-hidden="true">{name}</span>
+              </a>
+            </li>
+          ))}
         </ul>
 
-        <nav>
-          <ul className="footer-nav-list" aria-label="footer navigation">
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-            <li>
-              <Link to="/stories">Stories</Link>
-            </li>
-            <li>
-              <Link to="/features">Features</Link>
-            </li>
-            <li>
-              <Link to="/pricing">Pricing</Link>
-            </li>
+        <nav aria-label="Footer">
+          <ul className="footer-nav-list">
+            <li><NavLink to="/" end>Home</NavLink></li>
+            <li><NavLink to="/stories">Stories</NavLink></li>
+            <li><NavLink to="/features">Features</NavLink></li>
+            <li><NavLink to="/pricing">Pricing</NavLink></li>
           </ul>
         </nav>
 
-        <Link to="#" className="footer-invite-btn">
+        <a role="link" aria-disabled="true" className="footer-invite-btn">
           GET AN INVITE
           <img
-            src={baseUrl + "/assets/shared/desktop/arrow.svg"}
-            alt="arrow"
+            src={baseUrl + "assets/shared/desktop/arrow.svg"}
+            alt=""
             className="arrow"
           />
-        </Link>
+        </a>
 
         <p className="copyright">Copyright 2019. All Rights Reserved</p>
       </div>
